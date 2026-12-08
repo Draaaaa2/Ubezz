@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Joki Rank Mobile Legends | Ubez Joki</title>
+
+    <meta name="description" content="Joki rank Mobile Legends cepat dan aman. Order & pembayaran langsung lewat WhatsApp.">
+
+    <meta property="og:title" content="Joki Rank Mobile Legends | Ubez Joki">
+    <meta property="og:image" content="image/logouj.png">
+
+    <link rel="icon" type="image/png" href="image/logouj.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="rank">
+
+    <!-- Header -->
+    <div id="hdr"></div>
+
+    <main class="in" id="layanan">
+
+        <!-- Breadcrumb -->
+        <p class="crumb">
+            <a href="index.html">Beranda</a> &nbsp;/&nbsp; Joki Rank
+        </p>
+
+        <h1 class="ttl">
+            Joki Rank Mobile Legends<b>.</b>
+        </h1>
+
+
+        <div class="layout">
+
+            <div class="left">
+
+                <!-- 01. Data Akun -->
+                <section class="box rv">
+
+                    <h2><i>01</i> Data akun</h2>
+
+                    <div class="g2">
+
+                        <div>
+                            <label>Login via</label>
+
+                            <select id="login">
+                                <option>Moonton</option>
+                                <option>VK</option>
+                                <option>TikTok</option>
+                                <option>Facebook</option>
+                                <option>WhatsApp</option>
+                                <option>Telegram</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Nickname</label>
+                            <input id="nick" placeholder="Nickname in-game">
+                        </div>
+
+                        <div>
+                            <label>User ID & Server</label>
+                            <input id="uid" placeholder="12345678 (1234)">
+                        </div>
+
+                        <div>
+                            <label>Email / No. HP / Moonton ID</label>
+                            <input id="email" placeholder="Akun login">
+                        </div>
+
+                    </div>
+
+                    <label>Catatan untuk penjoki</label>
+                    <input id="note" placeholder="Opsional">
+
+                    <p class="hint">
+                        🔒 Password tidak diisi di sini. Admin akan memintanya
+                        lewat chat WhatsApp setelah order dikonfirmasi.
+                    </p>
+
+
+                    <!-- Request Hero -->
+                    <label>
+                        Request hero <span>(pilih minimal 3)</span>
+                    </label>
+
+                    <input type="hidden" id="hero">
+
+                    <input id="hsearch" placeholder="Cari nama hero...">
+
+                    <p class="hcount" id="heroCount">
+                        Belum ada hero dipilih
+                    </p>
+
+                    <div id="selectedHeroGrid" class="hgrid"></div>
+
+                    <div class="hgrid" id="heroGrid"></div>
+
+                </section>
+
+
+                <!-- 02. Pilih Variasi -->
+                <section class="box rv">
+
+                    <h2><i>02</i> Pilih variasi</h2>
+
+                    <h3 class="sub">Joki per bintang</h3>
+                    <div class="pk-grid" id="pk"></div>
+
+                    <h3 class="sub">Paket rank</h3>
+                    <div class="pk-grid" id="rankPk"></div>
+
+                    <div id="rankSubOptions" class="subbox" style="display:none">
+
+                        <h3 id="rankSubTitle" class="sub" style="margin-top:0"></h3>
+
+                        <div class="pk-grid" id="rankSubGrid"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 03. Rank Awal dan Jumlah -->
+                <section class="box rv">
+
+                    <h2><i>03</i> Rank awal & jumlah</h2>
+
+                    <div id="rankAwal" class="rank-awal">
+                        <p class="rank-hint">
+                            Pilih variasi per bintang terlebih dahulu
+                            untuk mengisi rank awal.
+                        </p>
+                    </div>
+
+                    <div class="rank-result" id="rankResult" style="display:none">
+
+                        <div class="ri">
+                            <span>Total bintang awal</span>
+                            <strong id="bintangAwal">0</strong>
+                        </div>
+
+                        <div class="ri">
+                            <span>Batas maksimal rank</span>
+                            <strong id="batasRank">0</strong>
+                        </div>
+
+                        <div class="ri sisa">
+                            <span>Sisa bintang yang bisa dipesan</span>
+                            <strong id="sisaBintang">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <label>Jumlah bintang</label>
+
+                    <div class="qty">
+                        <button type="button" id="mn">−</button>
+                        <input id="qty" type="number" min="1" value="1" disabled>
+                        <button type="button" id="pl">+</button>
+                    </div>
+
+                    <p class="rank-hint" id="qtyHint">
+                        Pilih variasi dan masukkan rank awal terlebih dahulu.
+                    </p>
+
+                </section>
+
+
+                <!-- 04. Metode Pembayaran -->
+                <section class="box rv" id="bayar">
+
+                    <h2><i>04</i> Metode pembayaran</h2>
+
+                    <div class="payb">
+
+                        <div class="wi wa-logo">
+                          <svg viewBox="0 0 32 32" aria-label="WhatsApp" role="img">
+                              <path fill="currentColor" d="M16.04 2.67A13.27 13.27 0 0 0 4.58 22.62L2.67 29.33l6.87-1.8A13.28 13.28 0 1 0 16.04 2.67Zm0 24.2c-2.05 0-4.07-.55-5.83-1.6l-.42-.25-4.08 1.07 1.09-3.98-.27-.43a10.94 10.94 0 1 1 9.51 5.19Zm6.01-8.2c-.33-.17-1.96-.97-2.27-1.08-.3-.11-.52-.17-.74.17-.22.33-.85 1.08-1.04 1.3-.19.22-.38.25-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.68.15-.14.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.17-.74-1.78-1.02-2.44-.27-.64-.55-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.15 1.13-1.15 2.74s1.18 3.18 1.34 3.4c.17.22 2.32 3.54 5.62 4.96.78.34 1.39.54 1.86.69.78.25 1.49.22 2.05.13.63-.09 1.96-.8 2.24-1.57.27-.77.27-1.43.19-1.57-.08-.14-.3-.22-.63-.38Z"/>
+                          </svg>
+                      </div>
+                        <div>
+                            <b>WhatsApp + QRIS</b>
+                            <p>
+                                Semua pembayaran lewat chat WhatsApp.
+                                Kami tidak menerima transfer sebelum order dikonfirmasi.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <ol class="how">
+                        <li>Isi data lalu klik <b>Order sekarang</b></li>
+                        <li>Pesanan terkirim otomatis ke WhatsApp admin</li>
+                        <li>Admin kirim <b>QRIS</b>, kamu scan & bayar sesuai total</li>
+                        <li>Kirim bukti bayar, joki langsung diproses</li>
+                    </ol>
+
+                </section>
+
+            </div>
+
+
+            <!-- Sidebar -->
+            <aside class="side">
+
+                <!-- Informasi Produk -->
+                <div class="box prod">
+
+                    <img src="image/card-rank.webp" alt="">
+
+                    <div>
+                        <b>Joki Rank Mobile Legends</b>
+                        <small>Ubez Joki</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Progres Pesanan -->
+                <div class="box prog">
+
+                    <div class="pt">
+                        <small>PROGRES PESANAN</small>
+                        <strong id="roman">I</strong>
+                    </div>
+
+                    <div class="stars" id="stars">
+                        <i class="on">★</i>
+                        <i>★</i>
+                        <i>★</i>
+                        <i>★</i>
+                        <i>★</i>
+                    </div>
+
+                    <ul id="steps">
+                        <li>Data akun</li>
+                        <li>Variasi</li>
+                        <li>Jumlah</li>
+                        <li>Pembayaran</li>
+                        <li>Order</li>
+                    </ul>
+
+                </div>
+
+
+                <!-- Ringkasan Pesanan -->
+                <div class="box sum">
+
+                    <div class="r">
+                        <span>Variasi</span>
+                        <em id="sum">Belum dipilih</em>
+                    </div>
+
+                    <div class="r">
+                        <span>Jumlah</span>
+                        <em id="sJml">-</em>
+                    </div>
+
+                    <div class="r tot">
+                        <span>Total</span>
+                        <strong id="tot">Rp0</strong>
+                    </div>
+
+                    <label>Nomor WhatsApp kamu</label>
+                    <input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx">
+
+                    <button class="ord" id="go">
+                        Order sekarang
+                    </button>
+
+                    <div id="err"></div>
+
+                    <p class="warn">
+                        Pastikan User ID dan Server benar.
+                        Salah isi data tidak bisa dibatalkan setelah diproses.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- FAQ -->
+        <section class="faq rv" id="faq">
+
+            <h2 class="ft">Pertanyaan umum</h2>
+
+            <details>
+                <summary>Apakah akun saya aman?</summary>
+                <p>
+                    Pengerjaan dilakukan manual oleh penjoki, tanpa cheat.
+                    Data login hanya dipakai untuk pengerjaan.
+                </p>
+            </details>
+
+            <details>
+                <summary>Berapa lama pengerjaannya?</summary>
+                <p>
+                    Estimasi 12–48 jam tergantung jumlah pesanan dan antrean.
+                </p>
+            </details>
+
+            <details>
+                <summary>Bagaimana cara bayarnya?</summary>
+                <p>
+                    Lewat WhatsApp. Setelah order terkirim, admin mengirim QRIS
+                    lalu kamu kirim bukti bayar.
+                </p>
+            </details>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <div id="ftr"></div>
+
+
+    <!-- JavaScript Eksternal -->
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+    <script src="ui.js"></script>
+
+</body>
+</html>
